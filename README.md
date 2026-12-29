@@ -9,11 +9,11 @@ Live at https://jaydeep1303.github.io. Hand-written HTML, CSS and JavaScript, wi
 | Path | What it is |
 |---|---|
 | `index.html` | Home page: 3D hero, work, experience, skills, contact |
-| `work/lumalife.html` | LumaLife case study |
+| `work/` | Case studies: LumaLife, DigiGold, RISE |
 | `assets/css/styles.css` | Shared styles, including dark mode and print |
 | `assets/css/case.css` | Extra styles for case study pages |
 | `assets/js/main.js` | Scroll, drag and tilt for the 3D scenes |
-| `assets/img/` | Favicon and link preview image |
+| `assets/img/` | Favicon, link preview image, and app screens from the public App Store listings |
 | `jaydeep-modi-cv.pdf` | The CV, linked from the home page |
 | `404.html` | Served by GitHub Pages for bad URLs |
 

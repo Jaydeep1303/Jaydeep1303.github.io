@@ -85,7 +85,7 @@
   }
 
   if (!calm && matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.card').forEach(card => {
+    document.querySelectorAll('.card, .shot').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.parentElement.getBoundingClientRect();
         card.style.setProperty('--tx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
