@@ -65,3 +65,7 @@
   .shot{flex:0 0 78%;scroll-snap-align:center}
 }
 @media (max-width:600px){.shot .scene{height:26rem}}
+.luma-band{--tx:0;--ty:0;padding-block:0 4rem!important}
+.luma-band .c-luma{height:34rem;grid-template-columns:1fr}
+.luma-band .mini{zoom:1.8}
+@media (max-width:600px){.luma-band .c-luma{display:grid;height:27rem;padding:0}.luma-band .mini{zoom:1.35}}

@@ -84,8 +84,19 @@
     measure();
   }
 
+  // Mark the menu link for the section on screen.
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  if (links.length) {
+    const spy = new IntersectionObserver(entries => entries.forEach(e => {
+      const link = links.find(a => a.hash === '#' + e.target.id);
+      if (e.isIntersecting) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }), { rootMargin: '-45% 0px -54% 0px' });
+    links.forEach(a => spy.observe(document.querySelector(a.hash)));
+  }
+
   if (!calm && matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.card, .shot').forEach(card => {
+    document.querySelectorAll('.card, .shot, .portrait').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.parentElement.getBoundingClientRect();
         card.style.setProperty('--tx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));

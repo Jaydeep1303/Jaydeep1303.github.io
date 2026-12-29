@@ -20,17 +20,20 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/network.js" defer></script>
+<script src="assets/js/email.js" defer></script>
 </head>
 <body>
 
 <a class="skip" href="#work">Skip to the work</a>
 
 <header class="hero" id="top">
+  <div class="network-wrap" aria-hidden="true"><canvas class="network"></canvas></div>
   <nav class="nav wrap" aria-label="Main">
-    <a class="nav-name" href="#top">Jaydeep Modi</a>
+    <a class="nav-name" href="#top"><img src="assets/img/avatar.jpg" alt="" width="40" height="40"><span>Jaydeep Modi</span></a>
     <div class="nav-links">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
@@ -130,6 +133,25 @@
   </div>
 </section>
 
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="portrait-scene">
+      <div class="portrait">
+        <i class="plate p3"></i><i class="plate p2"></i><i class="plate p1"></i>
+        <img src="assets/img/jaydeep-modi.jpg" alt="Portrait of Jaydeep Modi" width="720" height="931">
+      </div>
+    </div>
+    <div>
+      <h2>Hi, I&rsquo;m Jaydeep.</h2>
+      <p>I started writing iOS apps in 2016 and never stopped. Today I lead five engineers at
+      Tanak IT Solutions, building an AI companion for people living with dementia.</p>
+      <p>I own mobile architecture end to end: the app itself, the API contracts behind it, how
+      Android keeps in step, and the pipeline that ships it. Along the way I plan the sprints,
+      review the code and mentor the people writing it.</p>
+    </div>
+  </div>
+</section>
+
 <section class="work" id="work">
   <div class="wrap">
     <h2>Selected work</h2>
@@ -152,9 +174,13 @@
             <p class="reach">200+ users in early rollout</p>
             <a class="store" href="work/lumalife.html">Read the LumaLife case study</a>
           </div>
-          <div class="scene" aria-hidden="true"><div class="mini"><div class="screen">
+          <div class="scene" aria-hidden="true" style="view-transition-name:luma-phone"><div class="mini"><div class="screen luma">
+            <p>Good morning</p>
+            <div class="buddy"><i></i><i></i><b></b></div>
             <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div></div></div>
+          </div>
+          <div class="pop pop-task"><u></u><span><strong>Medication</strong>8:00, with water</span></div>
+          <div class="pop pop-alert"><u></u><span><strong>Caregiver</strong>Alerted: task missed</span></div></div></div>
         </article>
       </li>
 
@@ -169,7 +195,7 @@
             <a class="store" href="work/digigold.html">Read the DigiGold case study</a>
             <a class="store second" href="https://apps.apple.com/in/app/digigold-buy-sell-sip/id1572431498">DigiGold on the App Store</a>
           </div>
-          <div class="scene" aria-hidden="true"><div class="mini"><div class="screen"><img src="assets/img/apps/digigold-home.jpg" alt="" loading="lazy"></div></div></div>
+          <div class="scene" aria-hidden="true" style="view-transition-name:digigold-phone"><div class="mini"><div class="screen"><img src="assets/img/apps/digigold-home.jpg" alt="" loading="lazy"></div></div></div>
         </article>
       </li>
 
@@ -184,7 +210,7 @@
             <a class="store" href="work/rise.html">Read the RISE case study</a>
             <a class="store second" href="https://apps.apple.com/in/app/rise-immunization-training-app/id1491739473">RISE on the App Store</a>
           </div>
-          <div class="scene" aria-hidden="true"><div class="mini tall"><div class="screen"><img src="assets/img/apps/rise-progress.jpg" alt="" loading="lazy"></div></div></div>
+          <div class="scene" aria-hidden="true" style="view-transition-name:rise-phone"><div class="mini tall"><div class="screen"><img src="assets/img/apps/rise-progress.jpg" alt="" loading="lazy"></div></div></div>
         </article>
       </li>
 
@@ -256,12 +282,19 @@
   </div>
 </section>
 
-<section id="experience">
+<section class="experience" id="experience">
   <div class="wrap">
-    <h2>Experience</h2>
+    <h2>Experience, assembled</h2>
+    <p class="lede">Ten years, five issues, one hero skill picked up in each. Latest issue first.</p>
     <ol class="jobs">
-      <li>
-        <p class="when">Feb 2026 to now</p>
+      <li style="--i:0;--plate:#FFB224;--side:#B97705"><div class="job">
+        <div class="issue">
+          <p class="issue-no">Issue 5</p>
+          <p class="when">Feb 2026 to now</p>
+          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><path d="M20 50h0M32 38v24M44 26v48M56 34v32M68 22v56M80 42v16"/></svg></div></div>
+          <p class="power">Hero skill: <strong>Real-time AI voice</strong></p>
+        </div>
+        <p class="burst"><span>99.9%+<br>crash-free</span></p>
         <div>
           <h3>Senior Technical Lead, iOS</h3>
           <p class="where">Tanak IT Solutions</p>
@@ -273,9 +306,15 @@
             <li>Own backend API logic and Android lifecycle handling alongside iOS, defining the contracts for sessions, games, schedules, notifications and billing.</li>
           </ul>
         </div>
-      </li>
-      <li>
-        <p class="when">Oct 2021 to Feb 2026</p>
+      </div></li>
+      <li style="--i:1;--plate:#45D0AC;--side:#1C8F72"><div class="job">
+        <div class="issue">
+          <p class="issue-no">Issue 4</p>
+          <p class="when">Oct 2021 to Feb 2026</p>
+          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><path d="M50 50V22M50 50 77 41M50 50 67 74M50 50 33 74M50 50 23 41"/><g class="f"><circle cx="50" cy="50" r="10"/><circle cx="50" cy="20" r="8"/><circle cx="79" cy="40" r="8"/><circle cx="68" cy="76" r="8"/><circle cx="32" cy="76" r="8"/><circle cx="21" cy="40" r="8"/></g></svg></div></div>
+          <p class="power">Hero skill: <strong>Team building</strong></p>
+        </div>
+        <p class="burst"><span>2 weeks<br>to 3 days</span></p>
         <div>
           <h3>Technical Lead, iOS</h3>
           <p class="where">DRC Systems India Limited, Ahmedabad</p>
@@ -287,9 +326,15 @@
             <li>Led the move to Swift structured concurrency, eliminating data races in networking layers.</li>
           </ul>
         </div>
-      </li>
-      <li>
-        <p class="when">Jul 2021 to Oct 2021</p>
+      </div></li>
+      <li style="--i:2;--plate:#FF8370;--side:#B9422F"><div class="job">
+        <div class="issue">
+          <p class="issue-no">Issue 3</p>
+          <p class="when">Jul 2021 to Oct 2021</p>
+          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><rect x="26" y="46" width="48" height="34" rx="7"/><path d="M35 46V34a15 15 0 0 1 30 0v12M50 59v9"/></svg></div></div>
+          <p class="power">Hero skill: <strong>Banking-grade security</strong></p>
+        </div>
+        <p class="burst"><span>Millions<br>of users</span></p>
         <div>
           <h3>Lead Software Development Engineer, iOS</h3>
           <p class="where">Freecharge (Axis Bank), Ahmedabad</p>
@@ -298,9 +343,15 @@
             <li>Delivered against strict banking regulation, aligning product, backend, QA and compliance through audited releases.</li>
           </ul>
         </div>
-      </li>
-      <li>
-        <p class="when">Oct 2017 to Jul 2021</p>
+      </div></li>
+      <li style="--i:3;--plate:#86B7FF;--side:#3E72BF"><div class="job">
+        <div class="issue">
+          <p class="issue-no">Issue 2</p>
+          <p class="when">Oct 2017 to Jul 2021</p>
+          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><path class="f" d="M57 14 26 56h20l-5 30 33-44H53Z"/></svg></div></div>
+          <p class="power">Hero skill: <strong>Speed</strong></p>
+        </div>
+        <p class="burst"><span>45 to<br>60 fps</span></p>
         <div>
           <h3>Senior Software Engineer, iOS</h3>
           <p class="where">DRC Systems India Limited, Ahmedabad</p>
@@ -309,9 +360,15 @@
             <li>Hunted down memory leaks and rendering bottlenecks, lifting scrolling from 45 to a steady 60 fps.</li>
           </ul>
         </div>
-      </li>
-      <li>
-        <p class="when">Jun 2016 to Oct 2017</p>
+      </div></li>
+      <li style="--i:4;--plate:#DDE4EE;--side:#8C9BB0"><div class="job">
+        <div class="issue">
+          <p class="issue-no">Issue 1</p>
+          <p class="when">Jun 2016 to Oct 2017</p>
+          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><path d="M50 14c14 12 18 28 14 48H36c-4-20 0-36 14-48ZM36 48 24 62v12l14-8M64 48l12 14v12l-14-8M50 72v14"/><circle class="f" cx="50" cy="40" r="6"/></svg></div></div>
+          <p class="power">Hero skill: <strong>Building end to end</strong></p>
+        </div>
+        <p class="burst"><span>First apps<br>shipped</span></p>
         <div>
           <h3>Software Engineer, iOS</h3>
           <p class="where">SYNC Technologies</p>
@@ -319,7 +376,7 @@
             <li>Delivered complete iOS apps in Swift and Objective-C, from UI to REST integration and Core Data storage.</li>
           </ul>
         </div>
-      </li>
+      </div></li>
     </ol>
   </div>
 </section>

@@ -13,6 +13,8 @@ Live at https://jaydeep1303.github.io. Hand-written HTML, CSS and JavaScript, wi
 | `assets/css/styles.css` | Shared styles, including dark mode and print |
 | `assets/css/case.css` | Extra styles for case study pages |
 | `assets/js/main.js` | Scroll, drag and tilt for the 3D scenes |
+| `assets/js/network.js` | Live network lines behind the hero |
+| `assets/js/email.js` | Gmail, mail app or copy choice for email links |
 | `assets/img/` | Favicon, link preview image, and app screens from the public App Store listings |
 | `jaydeep-modi-cv.pdf` | The CV, linked from the home page |
 | `404.html` | Served by GitHub Pages for bad URLs |
