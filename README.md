@@ -13,7 +13,6 @@ Live at https://jaydeep1303.github.io. Hand-written HTML, CSS and JavaScript, wi
 | `assets/css/styles.css` | Shared styles, including dark mode and print |
 | `assets/css/case.css` | Extra styles for case study pages |
 | `assets/js/main.js` | Scroll, drag and tilt for the 3D scenes |
-| `assets/js/cinema.js` | Portal intro, emblem assembly and dust effect |
 | `assets/js/network.js` | Live network lines behind the hero |
 | `assets/js/email.js` | Gmail, mail app or copy choice for email links |
 | `assets/img/` | Favicon, link preview image, and app screens from the public App Store listings |
@@ -31,5 +30,8 @@ the motion is removed for visitors who ask for reduced motion.
 - **Add an app:** copy a card (`<li class="third">`) in the work section of `index.html`.
 - **Add a case study:** copy `work/lumalife.html`, link it from its card, add it to `sitemap.xml`.
 - **Update the CV:** replace `jaydeep-modi-cv.pdf`, keeping the file name.
+
+- **Changed any CSS or JS:** run `python3 tools/stamp.py` before committing, so visitors never get
+  a cached old file next to a new one.
 
 Pushing to `main` publishes the site.

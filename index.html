@@ -20,16 +20,14 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
-<script>
-// Cover the page for the portal intro, once per visit and never on a deep link.
-try { if (!location.hash && !sessionStorage.getItem('seen')) { document.documentElement.classList.add('intro'); sessionStorage.setItem('seen', '1'); } } catch {}
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=339d2694">
+<script src="assets/js/main.js?v=53afffc2" defer></script>
+<script src="assets/js/network.js?v=db539643" defer></script>
+<script src="assets/js/email.js?v=6f836b05" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Jaydeep Modi","jobTitle":"Senior Technical Lead, iOS","url":"https://jaydeep1303.github.io/","image":"https://jaydeep1303.github.io/assets/img/jaydeep-modi.jpg","worksFor":{"@type":"Organization","name":"Tanak IT Solutions"},"address":{"@type":"PostalAddress","addressLocality":"Ahmedabad","addressCountry":"IN"},"sameAs":["https://linkedin.com/in/jaydeep-modi-45b50118b"]}
 </script>
-<script src="assets/js/main.js" defer></script>
-<script src="assets/js/network.js" defer></script>
-<script src="assets/js/email.js" defer></script>
-<script src="assets/js/cinema.js" defer></script>
 </head>
 <body>
 
@@ -99,27 +97,27 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
 
     <div class="steps">
       <h2 class="steps-title">Every layer of the app is my job.</h2>
-      <section class="step" style="--c:#fff">
+      <section class="step">
         <h3>Interface</h3>
         <p>SwiftUI, UIKit and Combine. On LumaLife I set the accessibility standards for elderly
         users and drove German-first localization.</p>
       </section>
-      <section class="step" style="--c:#FFB224">
+      <section class="step">
         <h3>Voice and real time</h3>
         <p>Live conversations with an AI avatar: WebRTC carries the audio while a separate
         WebSocket keeps control of the session.</p>
       </section>
-      <section class="step" style="--c:#45D0AC">
+      <section class="step">
         <h3>Offline-first data</h3>
         <p>Realm, SwiftData and Core Data. Medication alarms are scheduled on the device with
         AlarmKit, so they fire without a connection.</p>
       </section>
-      <section class="step" style="--c:#FF8370">
+      <section class="step">
         <h3>Security</h3>
         <p>Keychain, Face ID, SSL pinning, OAuth 2.0 and Aadhaar <span class="nb">e-KYC</span>, delivered under banking
         and FinTech regulation.</p>
       </section>
-      <section class="step" style="--c:#86B7FF">
+      <section class="step">
         <h3>Contracts and delivery</h3>
         <p>REST and WebSocket contracts shared by iOS and Android, then Xcode Cloud and Fastlane
         to get every build out of the door.</p>
@@ -130,12 +128,19 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
 
 <main>
 
-<section class="results" aria-label="Results">
-  <div class="wrap">
-    <p><strong>40+ App Store releases</strong> reaching <strong>250,000+ people</strong>.
-    Launches made <strong>40% faster</strong>, memory cut by <strong>25%</strong>, and release
-    cycles brought down from <strong>two weeks to three days</strong>.</p>
-    <div class="snap" aria-hidden="true"><span class="snap-before">2 weeks</span><span class="snap-after">3 days</span></div>
+<section class="proof" id="results">
+  <div class="wrap proof-grid">
+    <div>
+      <h2>Results you can measure</h2>
+      <p class="lede">40+ App Store releases reaching 250,000+ people. These are the changes I led
+      across the portfolio at DRC Systems. Each bar shows what is left of the original.</p>
+    </div>
+    <dl class="bars">
+      <div style="--to:.6"><dt>App launch time</dt><dd>40% faster</dd></div>
+      <div style="--to:.75"><dt>Memory use</dt><dd>25% lower</dd></div>
+      <div style="--to:.65"><dt>Bugs reaching users</dt><dd>About 35% fewer</dd></div>
+      <div style="--to:.214"><dt>Release cycle</dt><dd>2 weeks to 3 days</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -182,8 +187,7 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
           </div>
           <div class="scene" aria-hidden="true" style="view-transition-name:luma-phone"><div class="mini"><div class="screen luma">
             <p>Good morning</p>
-            <div class="buddy"><i></i><i></i><b></b></div>
-            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="orb"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           </div>
           <div class="pop pop-task"><u></u><span><strong>Medication</strong>8:00, with water</span></div>
           <div class="pop pop-alert"><u></u><span><strong>Caregiver</strong>Alerted: task missed</span></div></div></div>
@@ -290,17 +294,10 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
 
 <section class="experience" id="experience">
   <div class="wrap">
-    <h2>Experience, assembled</h2>
-    <p class="lede">Ten years, five issues, one hero skill picked up in each. Latest issue first.</p>
+    <h2>Experience</h2>
     <ol class="jobs">
-      <li style="--i:0;--plate:#FFB224;--side:#B97705"><div class="job">
-        <div class="issue">
-          <p class="issue-no">Issue 5</p>
-          <p class="when">Feb 2026 to now</p>
-          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><path d="M20 50h0M32 38v24M44 26v48M56 34v32M68 22v56M80 42v16"/></svg></div></div>
-          <p class="power">Hero skill: <strong>Real-time AI voice</strong></p>
-        </div>
-        <p class="burst"><span>99.9%+<br>crash-free</span></p>
+      <li>
+        <p class="when">Feb 2026 to now</p>
         <div>
           <h3>Senior Technical Lead, iOS</h3>
           <p class="where">Tanak IT Solutions</p>
@@ -312,35 +309,25 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
             <li>Own backend API logic and Android lifecycle handling alongside iOS, defining the contracts for sessions, games, schedules, notifications and billing.</li>
           </ul>
         </div>
-      </div></li>
-      <li style="--i:1;--plate:#45D0AC;--side:#1C8F72"><div class="job">
-        <div class="issue">
-          <p class="issue-no">Issue 4</p>
-          <p class="when">Oct 2021 to Feb 2026</p>
-          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><path d="M50 50V22M50 50 77 41M50 50 67 74M50 50 33 74M50 50 23 41"/><g class="f"><circle cx="50" cy="50" r="10"/><circle cx="50" cy="20" r="8"/><circle cx="79" cy="40" r="8"/><circle cx="68" cy="76" r="8"/><circle cx="32" cy="76" r="8"/><circle cx="21" cy="40" r="8"/></g></svg></div></div>
-          <p class="power">Hero skill: <strong>Team building</strong></p>
-        </div>
-        <p class="burst"><span>2 weeks<br>to 3 days</span></p>
+        <p class="metric"><strong>99.9%+</strong>crash-free sessions</p>
+      </li>
+      <li>
+        <p class="when">Oct 2021 to Feb 2026</p>
         <div>
           <h3>Technical Lead, iOS</h3>
           <p class="where">DRC Systems India Limited, Ahmedabad</p>
           <ul>
-            <li>Headed iOS delivery across 40+ live apps spanning FinTech, HealthTech and e-commerce.</li>
+            <li>Headed iOS delivery across 40+ live apps spanning FinTech, HealthTech and <span class="nb">e-commerce</span>.</li>
             <li>Managed and mentored a team of 5+ iOS engineers across parallel client projects.</li>
             <li>Introduced MVVM-C guidelines and a peer review process that cut escaped bugs by about 35%.</li>
             <li>Automated builds with Xcode Cloud and Fastlane, taking releases from 2 weeks to 3 days.</li>
             <li>Led the move to Swift structured concurrency, eliminating data races in networking layers.</li>
           </ul>
         </div>
-      </div></li>
-      <li style="--i:2;--plate:#FF8370;--side:#B9422F"><div class="job">
-        <div class="issue">
-          <p class="issue-no">Issue 3</p>
-          <p class="when">Jul 2021 to Oct 2021</p>
-          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><rect x="26" y="46" width="48" height="34" rx="7"/><path d="M35 46V34a15 15 0 0 1 30 0v12M50 59v9"/></svg></div></div>
-          <p class="power">Hero skill: <strong>Banking-grade security</strong></p>
-        </div>
-        <p class="burst"><span>Millions<br>of users</span></p>
+        <p class="metric"><strong>40+</strong>live apps led</p>
+      </li>
+      <li>
+        <p class="when">Jul 2021 to Oct 2021</p>
         <div>
           <h3>Lead Software Development Engineer, iOS</h3>
           <p class="where">Freecharge (Axis Bank), Ahmedabad</p>
@@ -349,15 +336,10 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
             <li>Delivered against strict banking regulation, aligning product, backend, QA and compliance through audited releases.</li>
           </ul>
         </div>
-      </div></li>
-      <li style="--i:3;--plate:#86B7FF;--side:#3E72BF"><div class="job">
-        <div class="issue">
-          <p class="issue-no">Issue 2</p>
-          <p class="when">Oct 2017 to Jul 2021</p>
-          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><path class="f" d="M57 14 26 56h20l-5 30 33-44H53Z"/></svg></div></div>
-          <p class="power">Hero skill: <strong>Speed</strong></p>
-        </div>
-        <p class="burst"><span>45 to<br>60 fps</span></p>
+        <p class="metric"><strong>Millions</strong>of banking customers</p>
+      </li>
+      <li>
+        <p class="when">Oct 2017 to Jul 2021</p>
         <div>
           <h3>Senior Software Engineer, iOS</h3>
           <p class="where">DRC Systems India Limited, Ahmedabad</p>
@@ -366,15 +348,10 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
             <li>Hunted down memory leaks and rendering bottlenecks, lifting scrolling from 45 to a steady 60 fps.</li>
           </ul>
         </div>
-      </div></li>
-      <li style="--i:4;--plate:#DDE4EE;--side:#8C9BB0"><div class="job">
-        <div class="issue">
-          <p class="issue-no">Issue 1</p>
-          <p class="when">Jun 2016 to Oct 2017</p>
-          <div class="coin" aria-hidden="true"><div class="coin-3d"><svg viewBox="0 0 100 100"><path d="M50 14c14 12 18 28 14 48H36c-4-20 0-36 14-48ZM36 48 24 62v12l14-8M64 48l12 14v12l-14-8M50 72v14"/><circle class="f" cx="50" cy="40" r="6"/></svg></div></div>
-          <p class="power">Hero skill: <strong>Building end to end</strong></p>
-        </div>
-        <p class="burst"><span>First apps<br>shipped</span></p>
+        <p class="metric"><strong>60 fps</strong>scrolling, up from 45</p>
+      </li>
+      <li>
+        <p class="when">Jun 2016 to Oct 2017</p>
         <div>
           <h3>Software Engineer, iOS</h3>
           <p class="where">SYNC Technologies</p>
@@ -382,7 +359,7 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
             <li>Delivered complete iOS apps in Swift and Objective-C, from UI to REST integration and Core Data storage.</li>
           </ul>
         </div>
-      </div></li>
+      </li>
     </ol>
   </div>
 </section>
@@ -390,6 +367,22 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) { document.document
 <section class="skills" id="skills">
   <div class="wrap">
     <h2>Skills</h2>
+    <div class="matrix" tabindex="0" role="region" aria-label="What I built in each app">
+      <table>
+        <caption>What I built, and where it shipped</caption>
+        <thead><tr><th scope="col">Capability</th><th scope="col">LumaLife</th><th scope="col">DigiGold</th><th scope="col">RISE</th><th scope="col">IIMBx</th><th scope="col">CareMatch</th><th scope="col">Shab</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Real-time data or voice</th><td><i></i><span class="sr">Yes</span></td><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td></tr>
+          <tr><th scope="row">Offline-first</th><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><i></i><span class="sr">Yes</span></td><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td></tr>
+          <tr><th scope="row">Payments and subscriptions</th><td><i></i><span class="sr">Yes</span></td><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td></tr>
+          <tr><th scope="row">Identity checks (e-KYC)</th><td><span class="sr">No</span></td><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td></tr>
+          <tr><th scope="row">Push notifications</th><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><i></i><span class="sr">Yes</span></td><td><i></i><span class="sr">Yes</span></td><td><i></i><span class="sr">Yes</span></td><td><i></i><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Multiple languages</th><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td></tr>
+          <tr><th scope="row">Camera and media</th><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><i></i><span class="sr">Yes</span></td><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><i></i><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Location matching</th><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><i></i><span class="sr">Yes</span></td><td><span class="sr">No</span></td></tr>
+        </tbody>
+      </table>
+    </div>
     <dl>
       <div><dt>Languages</dt><dd>Swift, Objective-C</dd></div>
       <div><dt>UI and frameworks</dt><dd>SwiftUI, UIKit, Combine, SwiftData, Core Data, Realm, AVFoundation, StoreKit, AlarmKit, Core Location</dd></div>
