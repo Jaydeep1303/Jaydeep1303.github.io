@@ -22,9 +22,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<script>
+// Cover the page for the portal intro, once per visit and never on a deep link.
+try { if (!location.hash && !sessionStorage.getItem('seen')) { document.documentElement.classList.add('intro'); sessionStorage.setItem('seen', '1'); } } catch {}
+</script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/network.js" defer></script>
 <script src="assets/js/email.js" defer></script>
+<script src="assets/js/cinema.js" defer></script>
 </head>
 <body>
 
@@ -130,6 +135,7 @@
     <p><strong>40+ App Store releases</strong> reaching <strong>250,000+ people</strong>.
     Launches made <strong>40% faster</strong>, memory cut by <strong>25%</strong>, and release
     cycles brought down from <strong>two weeks to three days</strong>.</p>
+    <div class="snap" aria-hidden="true"><span class="snap-before">2 weeks</span><span class="snap-after">3 days</span></div>
   </div>
 </section>
 
