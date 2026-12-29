@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LumaLife case study | Jaydeep Modi</title>
+<meta name="description" content="How the LumaLife iOS app holds live voice conversations with people living with dementia, and keeps medication alarms firing without a connection.">
+<meta name="theme-color" content="#0B1D3A">
+<link rel="canonical" href="https://jaydeep1303.github.io/work/lumalife.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LumaLife case study | Jaydeep Modi">
+<meta property="og:description" content="Live voice conversations and offline-first alarms for people living with dementia.">
+<meta property="og:url" content="https://jaydeep1303.github.io/work/lumalife.html">
+<meta property="og:image" content="https://jaydeep1303.github.io/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/case.css">
+</head>
+<body>
+<a class="skip" href="#story">Skip to the case study</a>
+
+<header class="hero case-hero">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="nav-name" href="../index.html">Jaydeep Modi</a>
+    <div class="nav-links">
+      <a href="../index.html#work">All work</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap case-top">
+    <div>
+      <h1>LumaLife</h1>
+      <p>A talking AI avatar that guides people living with dementia through their day, while
+      family caregivers plan schedules and get alerts from their own dashboard.</p>
+    </div>
+    <dl>
+      <div><dt>Role</dt><dd>Senior Technical Lead, iOS</dd></div>
+      <div><dt>Company</dt><dd>Tanak IT Solutions</dd></div>
+      <div><dt>Team</dt><dd>5 engineers</dd></div>
+      <div><dt>Since</dt><dd>February 2026</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main id="story">
+<section>
+  <div class="wrap case-row">
+    <h2>One app, two very different people</h2>
+    <div>
+      <p>One side of LumaLife is a calm interface for someone whose memory is failing. The other is
+      a dense console for the relative looking after them. Both ship in the same binary, built in
+      SwiftUI with MVVM.</p>
+      <p>I own the architecture for both, run sprint planning and code reviews, and hold App Store
+      release ownership.</p>
+    </div>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="wrap">
+    <div class="case-row">
+      <h2>Keeping a conversation alive</h2>
+      <div>
+        <p>Audio travels over WebRTC. Session control travels over a separate WebSocket. When the
+        network drops media packets, the audio degrades but the session survives, and the avatar
+        picks up where it was.</p>
+        <p>For someone with dementia, a conversation that has to restart is a conversation lost.</p>
+      </div>
+    </div>
+    <div class="link-scene" role="img" aria-label="Diagram: the app and the AI avatar joined by two separate channels, WebRTC for audio and WebSocket for session control.">
+      <div class="link-floor">
+        <div class="slab slab-app">App</div>
+        <div class="channels">
+          <div class="channel ch-voice"><span>WebRTC: audio</span><i></i></div>
+          <div class="channel ch-session"><span>WebSocket: session</span><i></i></div>
+        </div>
+        <div class="slab slab-ai">AI avatar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap case-row">
+    <h2>Alarms that never wait for a server</h2>
+    <div>
+      <p>Medication reminders are critical, so none of them may depend on connectivity. For anything
+      that has to happen on time, the device is the source of truth.</p>
+      <ol class="flow">
+        <li><strong>Write to Realm</strong>The schedule is stored on the device first.</li>
+        <li><strong>Schedule with AlarmKit</strong>The alarm is set locally and fires offline.</li>
+        <li><strong>Reconcile</strong>Changes sync with the server when a connection returns.</li>
+        <li><strong>Alert the caregiver</strong>A missed critical task sends a push through Firebase Cloud Messaging.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="wrap case-row">
+    <h2>What else shipped</h2>
+    <ul class="points case-points">
+      <li>10 voice-guided cognitive games with live progress sync</li>
+      <li>Accessibility standards for elderly users, and German-first localization</li>
+      <li>StoreKit monetisation with freemium tiers and subscription gifting</li>
+      <li>REST and WebSocket contracts for sessions, games, schedules, notifications and billing, shared with Android</li>
+    </ul>
+  </div>
+</section>
+
+<section class="results" aria-label="Results">
+  <div class="wrap">
+    <p><strong>99.9%+ crash-free sessions</strong> through early rollout on the App Store.</p>
+  </div>
+</section>
+</main>
+
+<footer class="contact">
+  <div class="wrap">
+    <h2>Building something like this?</h2>
+    <p>I&rsquo;m happy to talk through the architecture in more detail.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="mailto:jaydeepmodi.jd@gmail.com">Email me</a>
+      <a class="btn" href="../index.html#work">See the other apps</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

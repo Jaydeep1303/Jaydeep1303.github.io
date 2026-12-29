@@ -1,57 +1,32 @@
-# jaydeepmodi.github.io
+# jaydeep1303.github.io
 
-Personal site and portfolio — Jaydeep Modi, Senior Technical Lead, iOS.
+Personal site and portfolio of Jaydeep Modi, Senior Technical Lead, iOS.
 
-Hand-written HTML and CSS. No build step, no framework, no dependencies.
+Live at https://jaydeep1303.github.io. Hand-written HTML, CSS and JavaScript, with no build step and no dependencies.
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `index.html` | The whole site — hero, current work, shipping record, engineering notes, history, writing, contact |
-| `styles.css` | All styling, including dark mode and print |
+| `index.html` | Home page: 3D hero, work, experience, skills, contact |
+| `work/lumalife.html` | LumaLife case study |
+| `assets/css/styles.css` | Shared styles, including dark mode and print |
+| `assets/css/case.css` | Extra styles for case study pages |
+| `assets/js/main.js` | Scroll, drag and tilt for the 3D scenes |
+| `assets/img/` | Favicon and link preview image |
+| `jaydeep-modi-cv.pdf` | The CV, linked from the home page |
 | `404.html` | Served by GitHub Pages for bad URLs |
-| `jaydeep-modi-cv.pdf` | The CV, linked from the header and footer |
 
-## Publishing
+## How the 3D works
 
-1. Push these files to the root of the repository, on the `main` branch.
-2. **Settings → Pages** → Source *Deploy from a branch*, Branch `main`, Folder `/ (root)`. Save.
-3. The site is live at `https://<your-username>.github.io` in about a minute.
+The phone is HTML elements stacked with CSS 3D transforms. `main.js` turns scroll position
+into a few custom properties on `.rig`. Without JavaScript the page still reads normally, and
+the motion is removed for visitors who ask for reduced motion.
 
-The repository must be named exactly `<your-username>.github.io` and be public, or Pages
-will not serve it as a user site.
+## Editing
 
-## Before you publish — two things to check
+- **Add an app:** copy a card (`<li class="third">`) in the work section of `index.html`.
+- **Add a case study:** copy `work/lumalife.html`, link it from its card, add it to `sitemap.xml`.
+- **Update the CV:** replace `jaydeep-modi-cv.pdf`, keeping the file name.
 
-**1. The canonical URL.** In `index.html`, this line assumes the handle `jaydeepmodi`:
-
-```html
-<meta property="og:url" content="https://jaydeepmodi.github.io/">
-```
-
-If you kept a different username, change it. It only affects link previews on LinkedIn
-and in messaging apps, but those previews are exactly where this link will get shared.
-
-**2. The App Store links.** Six products in the shipping record link out to the App Store.
-Click every one before you publish. A dead link on a portfolio is worse than no link,
-and apps built for clients do get pulled.
-
-## Editing it later
-
-Everything is plain HTML in one file. To add a product, copy an existing `<li>` inside
-`<ol class="ledger">` and change the four cells — name, sector, reach, link. To add an
-article, add an `<li>` to `<ul class="articles">`, wrapped in an `<a>` once the articles
-are published somewhere linkable.
-
-## Still to add
-
-- Links on the four articles in the Writing section
-- A link to this GitHub profile in the hero, once there are public repositories worth showing
-
-## Design
-
-Newsreader for headings, IBM Plex Sans for text, IBM Plex Mono for figures in the
-shipping record where tabular numerals align. Navy `#1A4F8A` accent, matching the CV.
-Dark mode follows the operating system. Fonts load from Google Fonts; everything else
-is local.
+Pushing to `main` publishes the site.
