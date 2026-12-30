@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS handbook | Jaydeep Modi</title>
+<meta name="description" content="A practical iOS handbook by Jaydeep Modi: architecture, networking, storage, caching, concurrency, memory, security, performance, testing and real-time systems.">
+<meta name="theme-color" content="#0B1D3A">
+<link rel="canonical" href="https://jaydeep1303.github.io/handbook.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iOS handbook | Jaydeep Modi">
+<meta property="og:description" content="A practical iOS handbook by Jaydeep Modi: architecture, networking, storage, caching, concurrency, memory, security, performance, testing and real-time systems.">
+<meta property="og:url" content="https://jaydeep1303.github.io/handbook.html">
+<meta property="og:image" content="https://jaydeep1303.github.io/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=a66f3697">
+<link rel="stylesheet" href="assets/css/handbook.css?v=b22b059d">
+</head>
+<body>
+<a class="skip" href="#topics">Skip to the topics</a>
+
+<header class="hero">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="nav-name" href="index.html"><img src="assets/img/avatar.jpg" alt="" width="40" height="40"><span>Jaydeep Modi</span></a>
+    <div class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap book-top">
+    <h1>iOS handbook</h1>
+    <p>How I choose between the options when building an iOS app. Twelve topics, short advice and Swift you can use.</p>
+  </div>
+</header>
+
+<main id="topics">
+<div class="wrap book">
+  <nav class="book-index" aria-label="Topics">
+    <ol>
+      <li><a href="#architecture">Architecture patterns</a></li>
+      <li><a href="#networking">Networking</a></li>
+      <li><a href="#persistence">Data persistence</a></li>
+      <li><a href="#caching">Caching</a></li>
+      <li><a href="#concurrency">Concurrency</a></li>
+      <li><a href="#memory">Memory management</a></li>
+      <li><a href="#injection">Dependency injection</a></li>
+      <li><a href="#modules">Modular architecture</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#performance">Performance</a></li>
+      <li><a href="#testing">Testing</a></li>
+      <li><a href="#realtime">Push and real-time systems</a></li>
+    </ol>
+  </nav>
+  <div>
+    <article class="topic" id="architecture">
+      <h2>Architecture patterns</h2>
+      <p class="topic-intro">Pick the lightest pattern that keeps business rules out of the view. A pattern earns its place when it makes a change safer, not when it adds files.</p>
+      <dl>
+        <div><dt>MVC</dt><dd>Small UIKit screens with little logic. Watch for view controllers that start to do everything.</dd></div>
+        <div><dt>MVVM</dt><dd>My default for SwiftUI. State lives in a model you can test without a screen.</dd></div>
+        <div><dt>MVP</dt><dd>UIKit screens where you want a passive view and a presenter you can test.</dd></div>
+        <div><dt>VIPER</dt><dd>Large teams and complex UIKit flows. It costs many files per screen.</dd></div>
+        <div><dt>Clean Architecture</dt><dd>Business rules that must outlive the UI, the database or the backend.</dd></div>
+        <div><dt>Coordinator</dt><dd>Navigation shared by many screens, deep links and flows that change order.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>An MVVM model that depends on a protocol, so a test can replace the network.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>@MainActor @Observable
+final class PricesModel {
+    enum State { case loading, loaded([Price]), failed }
+    private(set) var state = State.loading
+    private let service: any PriceService
+
+    init(service: any PriceService) { self.service = service }
+
+    func load() async {
+        do { state = .loaded(try await service.prices()) }
+        catch { state = .failed }
+    }
+}</code></pre>
+      </figure>
+      <p class="mine"><strong>From my work</strong>I introduced MVVM-C guidelines and peer review at DRC Systems. Escaped bugs fell by about 35%.</p>
+    </article>
+
+    <article class="topic" id="networking">
+      <h2>Networking</h2>
+      <p class="topic-intro">Keep one client that owns requests, authentication, decoding and errors. Screens ask for data and never see a status code.</p>
+      <dl>
+        <div><dt>Testable client</dt><dd>Put it behind a protocol and return typed models, so tests need no server.</dd></div>
+        <div><dt>Token refresh</dt><dd>Let one refresh run and make every other request wait for it.</dd></div>
+        <div><dt>Error handling</dt><dd>Separate what a person can fix, what to retry and what to report. Retry only requests that are safe to repeat.</dd></div>
+        <div><dt>GraphQL</dt><dd>Useful when screens need different shapes of the same data. Plan caching and partial errors early.</dd></div>
+        <div><dt>WebSockets</dt><dd>For data that changes while people watch. Plan for heartbeats, reconnects and missed messages.</dd></div>
+        <div><dt>Offline-first</dt><dd>Read from local storage, queue writes, then sync when the connection returns.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>Ten requests can find an expired token together. Only one refresh is sent.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>actor TokenStore {
+    private var token: String?
+    private var refresh: Task&lt;String, any Error&gt;?
+    private let fetch: @Sendable () async throws -&gt; String
+
+    init(fetch: @escaping @Sendable () async throws -&gt; String) {
+        self.fetch = fetch
+    }
+
+    func validToken() async throws -&gt; String {
+        if let token { return token }
+        if let refresh { return try await refresh.value }
+        let task = Task { try await fetch() }
+        refresh = task
+        defer { refresh = nil }
+        let fresh = try await task.value
+        token = fresh
+        return fresh
+    }
+
+    <span>/// Call after a 401. Ignores a token that was already replaced.</span>
+    func invalidate(_ rejected: String) {
+        if token == rejected { token = nil }
+    }
+}</code></pre>
+      </figure>
+      <p class="mine"><strong>From my work</strong>DigiGold streams live gold and silver rates over WebSocket to 50,000+ active investors.</p>
+    </article>
+
+    <article class="topic" id="persistence">
+      <h2>Data persistence</h2>
+      <p class="topic-intro">Choose storage by the shape of the data and how sensitive it is.</p>
+      <dl>
+        <div><dt>SwiftData</dt><dd>New SwiftUI apps on iOS 17 or later with a straightforward model.</dd></div>
+        <div><dt>Core Data</dt><dd>Mature apps, complex migrations and older iOS versions.</dd></div>
+        <div><dt>SQLite and GRDB</dt><dd>When you want real SQL, full control of queries and predictable performance.</dd></div>
+        <div><dt>UserDefaults</dt><dd>Small preferences only. Never tokens or personal data.</dd></div>
+        <div><dt>Keychain</dt><dd>Tokens, passwords and keys. Items can outlive the app, so clear old ones on first launch.</dd></div>
+        <div><dt>iCloud sync</dt><dd>CloudKit for records and key-value storage for small settings. Decide how conflicts resolve first.</dd></div>
+      </dl>
+      <p class="mine"><strong>From my work</strong>LumaLife stores reminders in Realm on the device, so medication alarms fire without a connection.</p>
+    </article>
+
+    <article class="topic" id="caching">
+      <h2>Caching</h2>
+      <p class="topic-intro">A cache is a promise about how old data may be. Decide that age first, then choose the tool.</p>
+      <dl>
+        <div><dt>NSCache</dt><dd>In-memory objects. It is thread-safe and can evict items when memory runs low.</dd></div>
+        <div><dt>Disk cache</dt><dd>Larger files that should survive a relaunch. Use the Caches folder and set a size limit.</dd></div>
+        <div><dt>HTTP cache control</dt><dd>Let the server decide with Cache-Control and ETag. URLCache follows them for you.</dd></div>
+        <div><dt>Image caching</dt><dd>Cache the resized image, not only the download. Decoding is often the slow part.</dd></div>
+        <div><dt>Invalidation</dt><dd>Expire by time, by version or by event. Clear private data at sign-out.</dd></div>
+        <div><dt>Stale-while-revalidate</dt><dd>Show the saved copy now, fetch quietly, then update the screen.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>Stale-while-revalidate as an async stream: saved data first, fresh data next.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>func staleWhileRevalidate&lt;Value: Sendable&gt;(
+    cached: @escaping @Sendable () async -&gt; Value?,
+    fetch: @escaping @Sendable () async throws -&gt; Value
+) -&gt; AsyncThrowingStream&lt;Value, any Error&gt; {
+    AsyncThrowingStream { continuation in
+        let task = Task {
+            let old = await cached()
+            if let old { continuation.yield(old) }
+            do {
+                continuation.yield(try await fetch())
+                continuation.finish()
+            } catch {
+                <span>// Old data beats an error screen.</span>
+                continuation.finish(throwing: old == nil ? error : nil)
+            }
+        }
+        continuation.onTermination = { _ in task.cancel() }
+    }
+}</code></pre>
+      </figure>
+    </article>
+
+    <article class="topic" id="concurrency">
+      <h2>Concurrency</h2>
+      <p class="topic-intro">Start with async/await and actors. Reach for older tools when existing code needs them.</p>
+      <dl>
+        <div><dt>GCD</dt><dd>Fine in older code. Avoid blocking a queue while it waits on another.</dd></div>
+        <div><dt>Operation queues</dt><dd>Useful for dependencies, cancellation and limits in Objective-C or older Swift.</dd></div>
+        <div><dt>async/await</dt><dd>The default for new code. Check for cancellation in long work.</dd></div>
+        <div><dt>Task groups</dt><dd>Many similar jobs at once. Limit how many run together.</dd></div>
+        <div><dt>Actors</dt><dd>Protect shared state. State can change across an await, so check it again afterwards.</dd></div>
+        <div><dt>Combine</dt><dd>Still good for streams such as search text. AsyncSequence covers many of the same needs.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>A task group that never runs more than four downloads at once.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>func loadAll(_ urls: [URL], limit: Int = 4) async throws -&gt; [URL: Data] {
+    try await withThrowingTaskGroup(of: (URL, Data).self) { group in
+        var waiting = urls.makeIterator()
+        var result: [URL: Data] = [:]
+
+        func startNext() {
+            guard let url = waiting.next() else { return }
+            group.addTask {
+                (url, try await URLSession.shared.data(from: url).0)
+            }
+        }
+
+        for _ in 0..&lt;limit { startNext() }
+        while let (url, data) = try await group.next() {
+            result[url] = data
+            startNext()
+        }
+        return result
+    }
+}</code></pre>
+      </figure>
+      <p class="mine"><strong>From my work</strong>I led the move to Swift structured concurrency at DRC Systems, which removed data races in our networking layers.</p>
+    </article>
+
+    <article class="topic" id="memory">
+      <h2>Memory management</h2>
+      <p class="topic-intro">ARC frees an object when its last strong reference goes. Most leaks are two objects, or an object and a closure, holding each other.</p>
+      <dl>
+        <div><dt>Retain cycles</dt><dd>Make the reference back to a parent or delegate weak.</dd></div>
+        <div><dt>Capture lists</dt><dd>Use [weak self] when a stored closure or long task may outlive its owner. A short task rarely needs it.</dd></div>
+        <div><dt>unowned</dt><dd>Only when the other object is sure to live longer. A wrong guess crashes.</dd></div>
+        <div><dt>Instruments</dt><dd>Leaks finds lost memory. Allocations with generations finds memory that only grows.</dd></div>
+        <div><dt>Memory graph</dt><dd>Pause in Xcode and see exactly who is holding an object.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>The task holds its owner only while handling one value, so the owner can be released.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>@MainActor
+final class RateTicker {
+    private var updates: Task&lt;Void, Never&gt;?
+    private(set) var latest: Double?
+
+    func start(_ rates: AsyncStream&lt;Double&gt;) {
+        updates = Task { [weak self] in
+            for await rate in rates {
+                guard let self else { return }
+                self.latest = rate
+            }
+        }
+    }
+
+    func stop() { updates?.cancel() }
+}</code></pre>
+      </figure>
+      <p class="mine"><strong>From my work</strong>Profiling with Instruments made apps at DRC Systems 25% lighter in memory.</p>
+    </article>
+
+    <article class="topic" id="injection">
+      <h2>Dependency injection</h2>
+      <p class="topic-intro">Give an object what it needs instead of letting it go and find it. That one habit makes most code testable.</p>
+      <dl>
+        <div><dt>Constructor</dt><dd>The default. The object cannot exist without what it needs.</dd></div>
+        <div><dt>Property</dt><dd>For objects the system creates, such as storyboard view controllers.</dd></div>
+        <div><dt>Method</dt><dd>For something used once, such as a clock or a formatter.</dd></div>
+        <div><dt>Container</dt><dd>Helps large apps with many modules. Prefer one that fails at compile time.</dd></div>
+        <div><dt>Factory</dt><dd>When an object needs a value known only at run time, such as a selected account.</dd></div>
+        <div><dt>In tests</dt><dd>Pass a small fake. If it needs ten dependencies, the type is doing too much.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>A plain struct is often all the container an app needs.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>struct AppDependencies {
+    var prices: any PriceService
+    var now: @Sendable () -&gt; Date = { Date() }
+
+    @MainActor
+    func makePricesModel() -&gt; PricesModel {
+        PricesModel(service: prices)
+    }
+}</code></pre>
+      </figure>
+    </article>
+
+    <article class="topic" id="modules">
+      <h2>Modular architecture</h2>
+      <p class="topic-intro">Split an app when teams block each other or builds slow down. Split by feature first, then share what is truly common.</p>
+      <dl>
+        <div><dt>Module graph</dt><dd>Dependencies point one way: app, features, services, core. Features never import each other.</dd></div>
+        <div><dt>Swift Package Manager</dt><dd>Local packages give clear boundaries, faster previews and tests that run alone.</dd></div>
+        <div><dt>Interfaces</dt><dd>Put protocols in a small module, so a change inside a feature rebuilds less.</dd></div>
+        <div><dt>Feature flags</dt><dd>Ship unfinished work switched off, roll out in steps and turn it off without a release. Delete old flags.</dd></div>
+        <div><dt>Micro-apps</dt><dd>A tiny app per feature lets a team run one flow without building everything.</dd></div>
+      </dl>
+    </article>
+
+    <article class="topic" id="security">
+      <h2>Security</h2>
+      <p class="topic-intro">Assume the device can be lost, the network can be watched and the app can be opened up. Keep the final decision on the server.</p>
+      <dl>
+        <div><dt>App Transport Security</dt><dd>Leave it on. Any exception should name one domain and have a reason.</dd></div>
+        <div><dt>Certificate pinning</dt><dd>For high-risk apps. Pin public keys and ship a backup, or a renewal can lock everyone out.</dd></div>
+        <div><dt>Keychain</dt><dd>Choose the strictest access level the feature can work with.</dd></div>
+        <div><dt>Biometrics</dt><dd>Protect a Keychain item with Face ID instead of trusting a true or false result.</dd></div>
+        <div><dt>Encryption</dt><dd>Use CryptoKit and Data Protection. Never invent a cipher or ship a key in the app.</dd></div>
+        <div><dt>OWASP Mobile Top 10</dt><dd>A good review checklist: credentials, supply chain, login, input, network, privacy, binary, configuration, storage and cryptography.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>Saving a secret that is readable only while this device is unlocked.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>func save(_ secret: Data, account: String) throws {
+    let query: [CFString: Any] = [
+        kSecClass: kSecClassGenericPassword,
+        kSecAttrService: "com.example.app",
+        kSecAttrAccount: account
+    ]
+    let values: [CFString: Any] = [
+        kSecValueData: secret,
+        kSecAttrAccessible: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+    ]
+    var status = SecItemUpdate(query as CFDictionary, values as CFDictionary)
+    if status == errSecItemNotFound {
+        let item = query.merging(values) { $1 }
+        status = SecItemAdd(item as CFDictionary, nil)
+    }
+    guard status == errSecSuccess else { throw KeychainError(status: status) }
+}</code></pre>
+      </figure>
+      <p class="mine"><strong>From my work</strong>I delivered Aadhaar e-KYC and UPI checkout in DigiGold, and worked to banking standards on Axis Bank&rsquo;s app.</p>
+    </article>
+
+    <article class="topic" id="performance">
+      <h2>Performance</h2>
+      <p class="topic-intro">Measure on an old, real device before changing anything. Fix the largest cost, then measure again.</p>
+      <dl>
+        <div><dt>Rendering</dt><dd>At 60 fps a frame has about 16 ms, and about 8 ms at 120. Keep file, network and image work off the main thread.</dd></div>
+        <div><dt>Lists</dt><dd>Reuse cells, use stable IDs and load images at display size.</dd></div>
+        <div><dt>Launch time</dt><dd>Do less before the first screen. Delay SDKs that can wait.</dd></div>
+        <div><dt>Battery</dt><dd>Group network calls, lower location accuracy and stop timers in the background.</dd></div>
+        <div><dt>Background tasks</dt><dd>BGTaskScheduler for refresh and long jobs. The system picks the time, so never depend on it.</dd></div>
+        <div><dt>Swift</dt><dd>Mark classes final, avoid needless copies and use lazy collections for large chains.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>Decoding an image at the size you show, instead of its full size.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>func thumbnail(at url: URL, maxPixels: Int) -&gt; CGImage? {
+    let lazy = [kCGImageSourceShouldCache: false] as CFDictionary
+    guard let source = CGImageSourceCreateWithURL(url as CFURL, lazy) else { return nil }
+    let options = [
+        kCGImageSourceCreateThumbnailFromImageAlways: true,
+        kCGImageSourceCreateThumbnailWithTransform: true,
+        kCGImageSourceShouldCacheImmediately: true,
+        kCGImageSourceThumbnailMaxPixelSize: maxPixels
+    ] as CFDictionary
+    return CGImageSourceCreateThumbnailAtIndex(source, 0, options)
+}</code></pre>
+      </figure>
+      <p class="mine"><strong>From my work</strong>I made apps 40% faster to launch and lifted scrolling from 45 to a steady 60 fps.</p>
+    </article>
+
+    <article class="topic" id="testing">
+      <h2>Testing</h2>
+      <p class="topic-intro">Test the rules that would hurt if they broke. Many fast unit tests, some integration tests and a few UI tests for the paths that matter most.</p>
+      <dl>
+        <div><dt>Swift Testing and XCTest</dt><dd>Swift Testing for new unit tests. XCTest for UI and performance tests.</dd></div>
+        <div><dt>Mocks</dt><dd>Fake the edges, such as network, clock and storage. Leave your own logic real.</dd></div>
+        <div><dt>Snapshot tests</dt><dd>Good for design systems, dark mode and large text. Fix the device and OS version.</dd></div>
+        <div><dt>Integration tests</dt><dd>Check that real parts work together, such as a client with a stubbed server.</dd></div>
+        <div><dt>UI tests</dt><dd>Cover sign-in, payment and the main task. Find elements by accessibility identifier.</dd></div>
+        <div><dt>TDD</dt><dd>Most useful for rules and bug fixes: write the failing test first.</dd></div>
+        <div><dt>CI/CD</dt><dd>Run tests on every pull request and make releases a button, not a day.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>Swift Testing with a small fake that is always offline.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code>struct OfflineService: PriceService {
+    func prices() async throws -&gt; [Price] { throw URLError(.notConnectedToInternet) }
+}
+
+@Test @MainActor
+func showsFailureWhenOffline() async {
+    let model = PricesModel(service: OfflineService())
+    await model.load()
+    guard case .failed = model.state else {
+        Issue.record("Expected .failed, got \(model.state)")
+        return
+    }
+}</code></pre>
+      </figure>
+      <p class="mine"><strong>From my work</strong>Xcode Cloud and Fastlane cut our releases from two weeks to three days.</p>
+    </article>
+
+    <article class="topic" id="realtime">
+      <h2>Push and real-time systems</h2>
+      <p class="topic-intro">Push tells someone who is away. A live connection serves someone who is looking. Most apps need both, and neither is guaranteed to arrive.</p>
+      <dl>
+        <div><dt>APNs</dt><dd>Treat a push as a hint, then fetch the truth. Device tokens change, so send them again on launch.</dd></div>
+        <div><dt>Silent push</dt><dd>Wakes the app to refresh, but the system limits it. Never put critical work behind it.</dd></div>
+        <div><dt>Rich notifications</dt><dd>A service extension can add an image or decrypt text before the alert appears.</dd></div>
+        <div><dt>WebSockets</dt><dd>Two-way traffic such as chat, prices and live sessions.</dd></div>
+        <div><dt>Server-Sent Events</dt><dd>One-way updates over plain HTTP. Simpler when the app only listens.</dd></div>
+        <div><dt>Conflict resolution</dt><dd>Last write wins is simple but loses data. Use versions, merge by field, or ask the person.</dd></div>
+      </dl>
+      <figure>
+        <figcaption>Waiting longer after each failed reconnect, with some randomness.</figcaption>
+        <pre tabindex="0" aria-label="Swift example"><code><span>/// Exponential backoff with jitter, so clients don't all reconnect at once.</span>
+func reconnectDelay(attempt: Int, cap: Double = 30) -&gt; Duration {
+    let ceiling = min(cap, pow(2, Double(min(attempt, 10))))
+    return .seconds(Double.random(in: ceiling / 2...ceiling))
+}</code></pre>
+      </figure>
+      <p class="mine"><strong>From my work</strong>LumaLife alerts caregivers by push when a critical task is missed, while the alarm itself runs on the device.</p>
+    </article>
+
+  </div>
+</div>
+</main>
+
+<footer class="contact">
+  <div class="wrap">
+    <h2>See it in real apps</h2>
+    <p>The case studies show these choices in health, finance and training apps.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="index.html#work">See my work</a>
+      <a class="btn" href="work/lumalife.html">LumaLife case study</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -13,5 +13,5 @@ def stamp(page):
         open(page, 'w').write(new)
         print('stamped', page)
 
-for page in ['index.html', '404.html', *glob.glob('work/*.html')]:
+for page in ['index.html', '404.html', 'handbook.html', *glob.glob('work/*.html')]:
     stamp(page)
