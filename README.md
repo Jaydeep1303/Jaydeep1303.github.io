@@ -35,3 +35,7 @@ the motion is removed for visitors who ask for reduced motion.
   a cached old file next to a new one.
 
 Pushing to `main` publishes the site.
+
+## Copyright
+
+© 2026 Jaydeep Modi. All rights reserved. Please don't reuse my photo, CV or text.
