@@ -78,7 +78,7 @@ main>section{padding-block:clamp(4rem,9vw,7.5rem)}
 
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:2rem}
 .intro{grid-area:1/1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:6rem 4rem}
-.intro h1{font-size:clamp(2.6rem,5.6vw,4.9rem);font-weight:750;line-height:1;letter-spacing:-.035em}
+.intro h1{font-size:clamp(2.4rem,min(5vw,8.4vh),4.5rem);font-weight:750;line-height:1;letter-spacing:-.035em}
 .intro p{margin:1.6rem 0 2.2rem;font-size:1.2rem;max-width:31rem;color:#C6D3E6}
 .stage{
   grid-area:1/2/3/3;position:sticky;top:4.2rem;margin-top:4.2rem;height:calc(100vh - 4.2rem);height:calc(100svh - 4.2rem);
@@ -409,3 +409,12 @@ main>section{padding-block:clamp(4rem,9vw,7.5rem)}
   .matrix td{padding-inline:.2rem}
   .matrix tbody th{font-size:1rem;line-height:1.3;padding-right:.5rem}
 }
+
+/* ---------- More apps ---------- */
+.more-title{font-size:clamp(1.6rem,2.8vw,2.1rem);font-weight:700;margin-top:clamp(3.5rem,7vw,5.5rem)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,5vw,4.5rem);margin-top:1.8rem}
+.more li{display:flex;justify-content:space-between;gap:1.5rem;padding-block:1.15rem;border-top:1px solid var(--rule)}
+.more h4{margin:0;font:650 1.2rem/1.3 var(--display)}
+.more p{color:var(--ink-2);margin-top:.2rem}
+.more span{color:var(--ink-2);font-size:.95rem;font-weight:500;white-space:nowrap;padding-top:.15rem}
+@media (max-width:800px){.more{grid-template-columns:minmax(0,1fr)}}
